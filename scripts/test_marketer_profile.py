@@ -313,12 +313,15 @@ def assert_reference_phrases(errors: list[str]) -> None:
 
 
 def assert_no_private_runtime(errors: list[str]) -> None:
-    banned_path_parts = {".git", "__pycache__", ".pytest_cache", "sessions", "memories"}
+    skip_path_parts = {".git"}
+    banned_path_parts = {"__pycache__", ".pytest_cache", "sessions", "memories"}
     secret_rx = re.compile(
         r"(?i)(api[_-]?key|secret|password|passwd|token|session_string|api_hash)\s*[:=]\s*[\"'][^\"']{6,}[\"']"
     )
     for path in ROOT.rglob("*"):
         rel_parts = set(path.relative_to(ROOT).parts)
+        if rel_parts & skip_path_parts:
+            continue
         if rel_parts & banned_path_parts:
             errors.append(f"private/runtime path should not be included: {path.relative_to(ROOT)}")
         if not path.is_file():
