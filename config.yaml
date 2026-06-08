@@ -1,0 +1,28 @@
+# Безопасный стартовый config для профиля Hermes Marketer Agent.
+# Provider, model и toolsets настраиваются в собственной Hermes-конфигурации.
+model:
+  provider: auto
+  default: auto
+agent:
+  max_turns: 90
+  tool_use_enforcement: true
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+tools:
+  # Эти имена описывают желаемый набор возможностей. Реальное включение зависит от Hermes setup пользователя.
+  preferred_toolsets:
+    - web
+    - browser
+    - terminal
+    - file
+    - code_execution
+    - vision
+    - skills
+    - memory
+    - session_search
+    - todo
+    - clarify
+security:
+  redact_secrets: true
+  draft_first: true

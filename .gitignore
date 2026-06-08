@@ -1,0 +1,18 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Do not include private Hermes/runtime data in this profile.
+auth.json
+state.db
+sessions/
+memories/
+cron/output/
+gateway.log
+client-data/
+crm-exports/
+ad-account-exports/

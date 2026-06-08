@@ -1,0 +1,21 @@
+name: Проверка профиля маркетолога
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Проверить профиль маркетолога
+        run: |
+          python scripts/test_marketer_profile.py
+          python scripts/validate_marketer_distribution.py

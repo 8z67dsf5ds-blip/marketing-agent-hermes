@@ -1,0 +1,21 @@
+name: hermes-marketer-agent
+version: 0.3.0
+description: "Русскоязычный Hermes-профиль маркетолога полного цикла для исследования ЦА, анализа конкурентов, сборки офферов, стратегии, тактики, контент-планов, копирайтинга, аудита сайта, YouTube SEO, creator monetization, analytics review, презентаций, classified ads, launch plans и практического маркетингового исполнения."
+author: "Aleksei Ulianov / Sprut_AI"
+license: "MIT"
+repository: "https://github.com/8z67dsf5ds-blip/marketing-agent-hermes"
+env_requires:
+  - name: OPENAI_API_KEY
+    description: "Необязательно: ключ model provider, если OpenAI используется напрямую. Можно использовать другой provider, поддерживаемый Hermes."
+    required: false
+  - name: OPENROUTER_API_KEY
+    description: "Необязательно: ключ model provider, если используется OpenRouter. Можно использовать другой provider, поддерживаемый Hermes."
+    required: false
+  - name: TAVILY_API_KEY
+    description: "Необязательно: backend для web search/extract, если он настроен в Hermes."
+    required: false
+notes:
+  - "Русский пользовательский слой по умолчанию: ответы, заголовки, пояснения и черновики на русском, если пользователь не попросил другой язык."
+  - "Draft-first профиль маркетолога: по умолчанию он не публикует, не пишет сообщения, не покупает рекламу и не логинится в аккаунты."
+  - "В пакет не включены private memories, sessions, auth files, cron jobs, API keys, client bases или account cookies."
+  - "Используйте собственный Hermes config, model provider, browser backend и credentials."
